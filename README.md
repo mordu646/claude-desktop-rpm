@@ -54,7 +54,8 @@ use `sudo dnf reinstall <rpm>`. Your settings and logins are kept.
 The script removes the package and then asks separately about build leftovers (`~/rpmbuild`)
 and user data (folders with "claude" in the name under `~/.config`, `~/.cache`, `~/.local`).
 Without the script, `sudo dnf remove claude-desktop` is enough; user data stays in place.
-Dependencies that were only installed for Claude (e.g. `gnome-keyring`) are removed as well.
+In both cases, `dnf` also removes dependencies that were only installed for Claude
+(e.g. `gnome-keyring`), as long as no other package needs them.
 
 ## Good to know
 
