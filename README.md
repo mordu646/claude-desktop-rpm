@@ -1,5 +1,7 @@
 # claude-desktop-rpm
 
+**English** | [Deutsch](README.de.md)
+
 Repackages the official **Claude Desktop** `.deb` from Anthropic as an **RPM for Fedora**.
 
 > **Unofficial.** This repo contains only a spec file and a build script. It contains **no**
