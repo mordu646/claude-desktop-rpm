@@ -1,73 +1,74 @@
 # claude-desktop-rpm
 
-Repackaging des offiziellen **Claude Desktop** `.deb` von Anthropic als **RPM für Fedora**.
+Repackages the official **Claude Desktop** `.deb` from Anthropic as an **RPM for Fedora**.
 
-> **Inoffiziell.** Dieses Repo enthält nur Spec-Datei und Build-Skript. Es enthält **keine**
-> Anthropic-Binärdateien. Claude Desktop ist proprietäre Software von Anthropic PBC; die `.deb`
-> musst du selbst von <https://claude.ai/download> laden. Das Repo ist privat und nur für den
-> eigenen Gebrauch gedacht.
+> **Unofficial.** This repo contains only a spec file and a build script. It contains **no**
+> Anthropic binaries. Claude Desktop is proprietary software by Anthropic PBC; you have to
+> download the `.deb` yourself from <https://claude.ai/download>. This project is not affiliated
+> with or endorsed by Anthropic.
 
-## Was es macht
+## What it does
 
-`build-rpm.sh` entpackt die `data.tar.*` aus der `.deb` und baut daraus mit `rpmbuild` ein RPM.
-Die Electron-Binärdateien werden **nicht neu gebaut und nicht gestrippt**, sondern unverändert
-übernommen. Debian-spezifische Teile (`postinst`-Skripte für apt-Repo und AppArmor) werden
-weggelassen, weil sie unter Fedora nichts tun.
+`build-rpm.sh` extracts `data.tar.*` from the `.deb` and builds an RPM from it with `rpmbuild`.
+The Electron binaries are **not rebuilt and not stripped**, they are taken over unchanged.
+Debian-specific parts (`postinst` scripts for the apt repo and AppArmor) are left out because
+they do nothing on Fedora.
 
-Getestet mit: Claude Desktop `19.9903.1`, Fedora 45, x86_64 (MacBook mit T2-Chip).
+Tested with: Claude Desktop `19.9903.1`, Fedora 45, x86_64 (MacBook with T2 chip).
 
-## Voraussetzungen
+## Requirements
 
     sudo dnf install rpm-build rpmdevtools binutils python3 zstd
 
-- die originale `claude-desktop_amd64.deb`
+- the original `claude-desktop_amd64.deb`
 - Fedora (x86_64)
 
-## Bauen und installieren
+## Build and install
 
-    ./build-rpm.sh /pfad/zu/claude-desktop_amd64.deb
+    ./build-rpm.sh /path/to/claude-desktop_amd64.deb
     sudo dnf install ~/rpmbuild/RPMS/x86_64/claude-desktop-*.x86_64.rpm
 
-`dnf` zieht die benötigten Fedora-Pakete (GTK 3, NSS, PipeWire usw.) automatisch nach. Die
-Warnung über übersprungene OpenPGP-Prüfung ist bei einem lokalen RPM normal.
+`dnf` pulls in the required Fedora packages (GTK 3, NSS, PipeWire, etc.) automatically. The
+warning about skipped OpenPGP checks is normal for a local RPM.
 
-Starten: im Anwendungsmenü "Claude" oder im Terminal `claude-desktop`.
+Start it from the application menu ("Claude") or run `claude-desktop` in a terminal.
 
-## Updates gibt es nicht, nur Neuinstallation
+## No updates, reinstall only
 
-Die App wird **nicht über dnf aktualisiert**, weil es kein Repository gibt. Für eine neue Version:
+The app is **not updated via dnf**, because there is no repository. For a new version:
 
-1. Neue `.deb` von <https://claude.ai/download> laden.
-2. Version in `claude-desktop.spec` anpassen (falls nicht automatisch aus der `.deb` gelesen).
-3. `./build-rpm.sh /pfad/zur/neuen.deb`
-4. `sudo dnf install ~/rpmbuild/RPMS/x86_64/claude-desktop-<neue-version>*.rpm`
+1. Download the new `.deb` from <https://claude.ai/download>.
+2. Adjust the version in `claude-desktop.spec` (if it is not read from the `.deb` automatically).
+3. `./build-rpm.sh /path/to/new.deb`
+4. `sudo dnf install ~/rpmbuild/RPMS/x86_64/claude-desktop-<new-version>*.rpm`
 
-`dnf install` auf ein lokales RPM mit höherer Version ersetzt die alte. Bei gleicher Version
-hilft `sudo dnf reinstall <rpm>`. Deine Einstellungen und Logins bleiben dabei erhalten.
+`dnf install` on a local RPM with a higher version replaces the old one. For the same version,
+use `sudo dnf reinstall <rpm>`. Your settings and logins are kept.
 
-## Deinstallieren
+## Uninstall
 
     ./uninstall.sh
 
-Das Skript entfernt das Paket und fragt danach einzeln nach Build-Resten (`~/rpmbuild`) und
-Benutzerdaten (Ordner mit "claude" im Namen unter `~/.config`, `~/.cache`, `~/.local`).
-Ohne Skript genügt `sudo dnf remove claude-desktop`. Benutzerdaten bleiben dann liegen.
+The script removes the package and then asks separately about build leftovers (`~/rpmbuild`)
+and user data (folders with "claude" in the name under `~/.config`, `~/.cache`, `~/.local`).
+Without the script, `sudo dnf remove claude-desktop` is enough; user data stays in place.
+Dependencies that were only installed for Claude (e.g. `gnome-keyring`) are removed as well.
 
-## Gut zu wissen
+## Good to know
 
-- **chrome-sandbox** muss SUID-root (`4755`) sein, sonst startet Electron nicht. Das RPM setzt das.
-  Prüfen: `ls -l /usr/lib/claude-desktop/chrome-sandbox`
-- **Login** läuft über `claude://`. Prüfen: `xdg-mime query default x-scheme-handler/claude`
-  sollte `com.anthropic.Claude.desktop` liefern.
-- **Meldung beim Start** `Gtk: gtk_widget_get_scale_factor: assertion ... failed` ist eine
-  harmlose Electron-Warnung.
-- **Leeres oder flackerndes Fenster** (z. B. T2-Macs): `claude-desktop --disable-gpu` probieren.
-- **Optionale Pakete** (`bubblewrap`, `qemu-system-x86`, `ovmf`, `virtiofsd`) sind Empfehlungen
-  des Originalpakets für Funktionen wie Cowork. Ohne sie läuft die normale App trotzdem.
-- **Kein SELinux-/AppArmor-Profil** mitgeliefert. Bei SELinux-Meldungen: `sudo ausearch -m avc -ts recent`.
-- **Keine Signatur:** Das lokal gebaute RPM ist nicht signiert. Das ist für den Eigengebrauch okay.
+- **chrome-sandbox** must be SUID root (`4755`), otherwise Electron will not start. The RPM sets
+  this. Check: `ls -l /usr/lib/claude-desktop/chrome-sandbox`
+- **Login** goes through `claude://`. Check: `xdg-mime query default x-scheme-handler/claude`
+  should return `com.anthropic.Claude.desktop`.
+- **Startup message** `Gtk: gtk_widget_get_scale_factor: assertion ... failed` is a harmless
+  Electron warning.
+- **Blank or flickering window** (e.g. T2 Macs): try `claude-desktop --disable-gpu`.
+- **Optional packages** (`bubblewrap`, `qemu-system-x86`, `ovmf`, `virtiofsd`) are recommendations
+  of the original package for features like Cowork. The normal app runs without them.
+- **No SELinux/AppArmor profile** is shipped. On SELinux denials: `sudo ausearch -m avc -ts recent`.
+- **No signature:** the locally built RPM is unsigned. That is fine for personal use.
 
-## Lizenz
+## License
 
-Skript und Spec sind meine eigene Arbeit. Claude Desktop selbst gehört Anthropic PBC und unterliegt
-deren Bedingungen. Dieses Repo verteilt die Software nicht.
+The script and spec are my own work. Claude Desktop itself belongs to Anthropic PBC and is
+subject to their terms. This repo does not distribute the software.
