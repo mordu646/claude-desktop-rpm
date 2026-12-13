@@ -4,10 +4,10 @@
 
 Repackaging des offiziellen **Claude Desktop** `.deb` von Anthropic als **RPM für Fedora**.
 
-> **Inoffiziell.** Dieses Repo enthält nur Spec-Datei und Build-Skript. Es enthält **keine**
+> **Inoffiziell.** Dieses Repo enthält nur eine Spec-Datei und ein Build-Skript. Es enthält **keine**
 > Anthropic-Binärdateien. Claude Desktop ist proprietäre Software von Anthropic PBC; die `.deb`
-> musst du selbst von <https://claude.ai/download> laden. Das Repo ist privat und nur für den
-> eigenen Gebrauch gedacht.
+> musst du selbst von <https://claude.ai/download> laden. Dieses Projekt steht in keiner Verbindung
+> zu Anthropic und wird nicht von Anthropic unterstützt.
 
 ## Was es macht
 
