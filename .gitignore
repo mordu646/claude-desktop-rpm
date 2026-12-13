@@ -1,0 +1,4 @@
+build/
+inspect/
+*.deb
+*.rpm
