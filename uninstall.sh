@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Entfernt Claude Desktop (RPM) und fragt optional nach Build-Resten und Benutzerdaten.
+set -u
+
+ask() { read -r -p "$1 [j/N] " a; [[ "$a" =~ ^[jJyY]$ ]]; }
+
+echo "== Claude Desktop deinstallieren =="
+
+# 1. Paket
+if rpm -q claude-desktop >/dev/null 2>&1; then
+    echo "Installiert: $(rpm -q claude-desktop)"
+    if ask "Paket claude-desktop entfernen?"; then
+        sudo dnf remove claude-desktop || { echo "Entfernen fehlgeschlagen."; exit 1; }
+    else
+        echo "Abgebrochen."; exit 0
+    fi
+else
+    echo "Paket claude-desktop ist nicht installiert."
+fi
+
+# 2. Build-Reste
+echo
+echo "Build-Reste:"
+shopt -s nullglob
+rpms=( "$HOME"/rpmbuild/RPMS/x86_64/claude-desktop-*.rpm "$HOME"/rpmbuild/SRPMS/claude-desktop-*.rpm )
+builds=( "$HOME"/rpmbuild/BUILD/claude-desktop-* )
+leftovers=( "${rpms[@]}" "${builds[@]}" )
+if (( ${#leftovers[@]} )); then
+    printf '  %s\n' "${leftovers[@]}"
+    if ask "Diese Build-Reste löschen?"; then
+        rm -rf -- "${leftovers[@]}"
+        echo "Gelöscht."
+    fi
+else
+    echo "  keine gefunden."
+fi
+
+# 3. Benutzerdaten (enthalten Login, Chats-Cache, Einstellungen)
+echo
+echo "Benutzerdaten:"
+data=()
+for base in "$HOME/.config" "$HOME/.cache" "$HOME/.local/share" "$HOME/.local/state"; do
+    for d in "$base"/*[Cc]laude*; do
+        [[ -e "$d" ]] && data+=( "$d" )
+    done
+done
+if (( ${#data[@]} )); then
+    printf '  %s\n' "${data[@]}"
+    echo "ACHTUNG: Danach musst du dich neu anmelden."
+    if ask "Diese Ordner endgültig löschen?"; then
+        rm -rf -- "${data[@]}"
+        echo "Gelöscht."
+    fi
+else
+    echo "  keine gefunden."
+fi
+
+# 4. Kontrolle
+echo
+echo "== Kontrolle =="
+command -v claude-desktop >/dev/null && echo "WARNUNG: claude-desktop noch im PATH" || echo "claude-desktop: entfernt"
+ls /usr/share/applications 2>/dev/null | grep -qi claude && echo "WARNUNG: .desktop-Datei noch vorhanden" || echo "Menüeintrag: entfernt"
+echo "Fertig."

@@ -47,10 +47,11 @@ hilft `sudo dnf reinstall <rpm>`. Deine Einstellungen und Logins bleiben dabei e
 
 ## Deinstallieren
 
-    sudo dnf remove claude-desktop
+    ./uninstall.sh
 
-Benutzerdaten bleiben absichtlich liegen. Wer sie auch löschen will, schaut in `~/.config/Claude`
-und `~/.cache` nach Ordnern mit "claude" im Namen.
+Das Skript entfernt das Paket und fragt danach einzeln nach Build-Resten (`~/rpmbuild`) und
+Benutzerdaten (Ordner mit "claude" im Namen unter `~/.config`, `~/.cache`, `~/.local`).
+Ohne Skript genügt `sudo dnf remove claude-desktop`. Benutzerdaten bleiben dann liegen.
 
 ## Gut zu wissen
 
