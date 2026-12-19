@@ -2,3 +2,5 @@ build/
 inspect/
 *.deb
 *.rpm
+__pycache__/
+*.pyc
