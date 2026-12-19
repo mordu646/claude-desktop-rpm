@@ -46,3 +46,13 @@ Scripts: [MIT](LICENSE) © mordu. Claude Desktop itself is proprietary software 
 
 ---
 by **mordu** · [wiki.mordulab.bid](https://wiki.mordulab.bid)
+
+## Install via COPR (Fedora)
+
+```bash
+sudo dnf copr enable mordu/claude-manager
+sudo dnf install claude-manager
+```
+
+The COPR package contains only the manager. Claude Desktop itself is fetched directly from Anthropic.
+Project: https://copr.fedorainfracloud.org/coprs/mordu/claude-manager/
