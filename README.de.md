@@ -44,8 +44,6 @@ Fedora (x86_64), `rpm-build`, `curl`, `binutils`, `python3-gobject`, `gtk4`, `li
 
 Skripte: [MIT](LICENSE) © mordu. Claude Desktop selbst ist proprietäre Software von Anthropic.
 
----
-by **mordu** · [wiki.mordulab.bid](https://wiki.mordulab.bid)
 
 ## Installation über COPR (Fedora)
 
@@ -56,3 +54,6 @@ sudo dnf install claude-manager
 
 Das COPR-Paket enthält nur den Manager. Claude Desktop selbst wird direkt von Anthropic geladen.
 Projekt: https://copr.fedorainfracloud.org/coprs/mordu/claude-manager/
+
+---
+by **mordu** · [wiki.mordulab.bid](https://wiki.mordulab.bid)
