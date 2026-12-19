@@ -7,10 +7,19 @@ ask() { read -r -p "$1 [j/N] " a; [[ "$a" =~ ^[jJyY]$ ]]; }
 echo "== Claude Desktop deinstallieren =="
 
 # 1. Paket
-if rpm -q claude-desktop >/dev/null 2>&1; then
-    echo "Installiert: $(rpm -q claude-desktop)"
+if command -v rpm >/dev/null; then
+    is_inst() { rpm -q claude-desktop >/dev/null 2>&1; }
+    show_inst() { rpm -q claude-desktop; }
+    do_remove() { sudo dnf remove claude-desktop; }
+else
+    is_inst() { dpkg-query -W claude-desktop >/dev/null 2>&1; }
+    show_inst() { dpkg-query -W claude-desktop; }
+    do_remove() { sudo apt-get remove claude-desktop; }
+fi
+if is_inst; then
+    echo "Installiert: $(show_inst)"
     if ask "Paket claude-desktop entfernen?"; then
-        sudo dnf remove claude-desktop || { echo "Entfernen fehlgeschlagen."; exit 1; }
+        do_remove || { echo "Entfernen fehlgeschlagen."; exit 1; }
     else
         echo "Abgebrochen."; exit 0
     fi

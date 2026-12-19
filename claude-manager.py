@@ -14,8 +14,14 @@ REPO = "https://github.com/mordu646/claude-desktop-rpm"
 
 
 def installed():
-    r = subprocess.run(["rpm", "-q", "claude-desktop"], capture_output=True, text=True)
-    return r.stdout.strip() if r.returncode == 0 else None
+    if shutil.which("rpm"):
+        r = subprocess.run(["rpm", "-q", "claude-desktop"], capture_output=True, text=True)
+        return r.stdout.strip() if r.returncode == 0 else None
+    if shutil.which("dpkg-query"):
+        r = subprocess.run(["dpkg-query", "-W", "-f=${Package} ${Version}", "claude-desktop"],
+                           capture_output=True, text=True)
+        return r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else None
+    return None
 
 
 def run_in_terminal(cmd):
