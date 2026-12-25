@@ -1,47 +1,59 @@
 #!/usr/bin/env bash
 # Installiert oder aktualisiert Claude Desktop (Fedora: .deb -> RPM bauen; Debian/Ubuntu: .deb direkt).
-# Aufruf: ./update.sh [--force]
+# Aufruf: ./update.sh [--force | --check]
+#   --check  prüft nur und gibt "<status> <installiert> <neueste>" aus
+#            (Status: missing, update, current)
 set -euo pipefail
 
 BASE="https://downloads.claude.ai/claude-desktop/apt/stable"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 DL="${XDG_CACHE_HOME:-$HOME/.cache}/claude-desktop-rpm"
-FORCE=0; [[ "${1:-}" == "--force" ]] && FORCE=1
+MODE="${1:-}"
+case "$MODE" in ""|--force|--check) ;; *) echo "Aufruf: $0 [--force | --check]" >&2; exit 2 ;; esac
 
-[[ "$(uname -m)" == "x86_64" ]] || { echo "Nur x86_64."; exit 1; }
+die() { echo "Fehler: $*" >&2; exit 1; }
+
+[[ "$(uname -m)" == "x86_64" ]] || die "Nur x86_64 wird unterstützt."
 
 # Paketsystem erkennen
 if command -v dnf >/dev/null; then PM=dnf
 elif command -v apt-get >/dev/null; then PM=apt
-else echo "Weder dnf noch apt gefunden."; exit 1; fi
+else die "Weder dnf noch apt gefunden."; fi
+
+# Neueste Version im Index suchen
+if ! command -v curl >/dev/null; then
+    [[ "$MODE" != "--check" ]] || die "curl fehlt."
+    if [[ $PM == dnf ]]; then sudo dnf install -y curl; else sudo apt-get install -y curl; fi
+fi
+INDEX="$(curl -fsS --max-time 30 "$BASE/dists/stable/main/binary-amd64/Packages")" \
+    || die "Paketindex von Anthropic nicht erreichbar."
+FILE="$(grep '^Filename: pool/main/c/claude-desktop/claude-desktop_' <<<"$INDEX" \
+    | sort -V | tail -n 1 | cut -d' ' -f2 || true)"
+[[ -n "$FILE" ]] || die "Kein Paket im Index gefunden."
+LATEST="$(basename "$FILE" | sed -E 's/^claude-desktop_(.*)_amd64\.deb$/\1/')"
+if [[ $PM == dnf ]]; then
+    INST="$(rpm -q --qf '%{VERSION}' claude-desktop 2>/dev/null)" || INST=""
+else
+    INST="$(dpkg-query -W -f='${Version}' claude-desktop 2>/dev/null)" || INST=""
+fi
+
+if [[ -z "$INST" ]]; then STATE=missing
+elif [[ "$INST" != "$LATEST" && "$(printf '%s\n' "$INST" "$LATEST" | sort -V | tail -n 1)" == "$LATEST" ]]; then STATE=update
+else STATE=current; fi
+
+if [[ "$MODE" == "--check" ]]; then echo "$STATE ${INST:--} $LATEST"; exit 0; fi
+
+echo "Installiert: ${INST:-nichts}   Neueste: $LATEST"
+if [[ $STATE == current && "$MODE" != "--force" ]]; then echo "Bereits aktuell."; exit 0; fi
 
 # Werkzeuge
 need=()
-command -v curl >/dev/null || need+=(curl)
 if [[ $PM == dnf ]]; then
     command -v ar >/dev/null || need+=(binutils)
     command -v dpkg-deb >/dev/null || need+=(dpkg)
     command -v rpmbuild >/dev/null || need+=(rpm-build)
     command -v rpmdev-setuptree >/dev/null || need+=(rpmdevtools)
     if (( ${#need[@]} )); then sudo dnf install -y "${need[@]}"; fi
-else
-    if (( ${#need[@]} )); then sudo apt-get install -y "${need[@]}"; fi
-fi
-
-# Neueste Version im Index suchen
-FILE="$(curl -fsS "$BASE/dists/stable/main/binary-amd64/Packages" \
-  | grep '^Filename: pool/main/c/claude-desktop/claude-desktop_' | sort -V | tail -n 1 | cut -d' ' -f2)"
-[[ -n "$FILE" ]] || { echo "Kein Paket im Index gefunden (Netzwerk?)."; exit 1; }
-LATEST="$(basename "$FILE" | sed -E 's/^claude-desktop_(.*)_amd64\.deb$/\1/')"
-if [[ $PM == dnf ]]; then
-    INST="$(rpm -q --qf '%{VERSION}' claude-desktop 2>/dev/null || true)"
-else
-    INST="$(dpkg-query -W -f='${Version}' claude-desktop 2>/dev/null || true)"
-fi
-echo "Installiert: ${INST:-nichts}   Neueste: $LATEST"
-
-if [[ "$INST" == "$LATEST" && $FORCE -eq 0 ]]; then
-    echo "Bereits aktuell."; exit 0
 fi
 
 # Download

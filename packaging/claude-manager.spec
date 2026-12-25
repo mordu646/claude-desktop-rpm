@@ -1,7 +1,7 @@
 %global app_id io.github.mordu646.ClaudeManager
 
 Name:           claude-manager
-Version:        1.2.1
+Version:        1.3
 Release:        1%{?dist}
 Summary:        GTK4 application to install and update Claude Desktop on Fedora
 License:        MIT
@@ -67,6 +67,10 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{app_id}.meta
 %license %{_datadir}/claude-manager/LICENSE
 
 %changelog
+* Fri Dec 25 2026 mordu <https://wiki.mordulab.bid> - 1.3-1
+- Show the newest available version and whether Claude Desktop is up to date.
+- Fix the missing status icon with current Adwaita icon themes.
+
 * Fri Dec 25 2026 mordu <https://wiki.mordulab.bid> - 1.2.1-1
 - Build Claude Desktop in a temporary directory instead of /usr/share/claude-manager,
   which is not writable for regular users.
