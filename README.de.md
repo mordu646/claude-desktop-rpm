@@ -32,6 +32,7 @@ und legt **Claude Manager** im App-Menü sowie den Befehl `claude-manager` an.
 | Aktion | Manager | Terminal |
 |---|---|---|
 | Installieren / aktualisieren | *Aktualisieren* | `~/.local/share/claude-desktop-rpm/update.sh` |
+| Nur auf neue Version prüfen | *Status* | `update.sh --check` |
 | Neu installieren erzwingen | *Neu installieren* | `update.sh --force` |
 | Claude Desktop entfernen | *Deinstallieren* | `uninstall.sh` |
 | Manager entfernen | – | `./install.sh --uninstall` |

@@ -32,6 +32,7 @@ adds **Claude Manager** to your app menu and the `claude-manager` command.
 | Action | Manager | Terminal |
 |---|---|---|
 | Install / update | *Update* | `~/.local/share/claude-desktop-rpm/update.sh` |
+| Only check for a new version | *Status* | `update.sh --check` |
 | Force reinstall | *Reinstall* | `update.sh --force` |
 | Uninstall Claude Desktop | *Uninstall* | `uninstall.sh` |
 | Remove the manager | – | `./install.sh --uninstall` |
