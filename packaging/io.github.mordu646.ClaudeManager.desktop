@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Claude Manager
+Comment=Install, update and remove Claude Desktop on Fedora
+Comment[de]=Claude Desktop für Fedora installieren, aktualisieren und entfernen
+Exec=claude-manager
+Icon=io.github.mordu646.ClaudeManager
+Terminal=false
+Categories=System;PackageManager;
+Keywords=claude;anthropic;update;rpm;
