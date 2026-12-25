@@ -54,7 +54,7 @@ Deine Einstellungen in `~/.config/Claude` bleiben bei Updates erhalten.
 
 ## Entfernen
 
-Claude Desktop entfernst du im Manager mit **Deinstallieren**. Lies die Liste der Benutzerdaten, bevor du dem Löschen zustimmst: Sie enthält alle Ordner mit „claude“ im Namen, also auch solche von anderen Programmen wie Claude Code.
+Claude Desktop entfernst du im Manager mit **Deinstallieren**. Auf Wunsch löscht das Skript auch deine Benutzerdaten, danach musst du dich neu anmelden. Die Ordner von Claude Code bleiben unberührt.
 
 Den Manager selbst entfernst du so:
 

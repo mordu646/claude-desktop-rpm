@@ -56,7 +56,7 @@ Your settings in `~/.config/Claude` are kept when you update.
 
 ## Remove
 
-Remove Claude Desktop with **Deinstallieren** in the manager. Read the list of user data before you agree to delete it: it contains every folder with "claude" in its name, including those of other programs such as Claude Code.
+Remove Claude Desktop with **Deinstallieren** in the manager. If you want, the script also deletes your user data; you will have to sign in again afterwards. Claude Code's folders are left alone.
 
 To remove the manager itself:
 
