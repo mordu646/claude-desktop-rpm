@@ -38,6 +38,12 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.3.1" date="2026-12-25">
+      <description>
+        <p>Uninstalling Claude Desktop no longer offers to delete folders that belong to Claude Code.</p>
+        <p xml:lang="de">Beim Deinstallieren von Claude Desktop werden Ordner von Claude Code nicht mehr zum Löschen angeboten.</p>
+      </description>
+    </release>
     <release version="1.3" date="2026-12-25">
       <description>
         <p>Shows the newest available version and whether Claude Desktop is up to date. Fixes the missing status icon.</p>

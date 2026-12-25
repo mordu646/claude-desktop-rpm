@@ -45,14 +45,17 @@ else
 fi
 
 # 3. Benutzerdaten (enthalten Login, Chats-Cache, Einstellungen)
+# Nur feste Namen, kein *claude*: sonst wären auch Claude Code (~/.local/share/claude,
+# ~/.cache/claude-cli-nodejs, ...) und der Claude Manager selbst dabei.
 echo
 echo "Benutzerdaten:"
 data=()
 for base in "$HOME/.config" "$HOME/.cache" "$HOME/.local/share" "$HOME/.local/state"; do
-    for d in "$base"/*[Cc]laude*; do
-        [[ -e "$d" ]] && data+=( "$d" )
+    for name in Claude Claude-3p claude-desktop com.anthropic.Claude; do
+        [[ -e "$base/$name" ]] && data+=( "$base/$name" )
     done
 done
+[[ -e "$HOME/.cache/claude-desktop-rpm" ]] && data+=( "$HOME/.cache/claude-desktop-rpm" )   # geladene .deb
 if (( ${#data[@]} )); then
     printf '  %s\n' "${data[@]}"
     echo "ACHTUNG: Danach musst du dich neu anmelden."
@@ -68,5 +71,5 @@ fi
 echo
 echo "== Kontrolle =="
 command -v claude-desktop >/dev/null && echo "WARNUNG: claude-desktop noch im PATH" || echo "claude-desktop: entfernt"
-ls /usr/share/applications 2>/dev/null | grep -qi claude && echo "WARNUNG: .desktop-Datei noch vorhanden" || echo "Menüeintrag: entfernt"
+[[ -e /usr/share/applications/com.anthropic.Claude.desktop ]] && echo "WARNUNG: .desktop-Datei noch vorhanden" || echo "Menüeintrag: entfernt"
 echo "Fertig."
