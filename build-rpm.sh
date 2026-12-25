@@ -4,8 +4,11 @@ set -euo pipefail
 DEB="${1:-$HOME/Downloads/claude-desktop_amd64.deb}"
 [ -f "$DEB" ] || { echo "Nicht gefunden: $DEB"; exit 1; }
 HERE="$(cd "$(dirname "$0")" && pwd)"
-WORK="$HERE/build"
-rm -rf "$WORK" && mkdir -p "$WORK/payload"
+# Nicht in $HERE bauen: beim COPR-Paket ist das /usr/share/claude-manager (gehört root).
+# /var/tmp statt /tmp, weil /tmp unter Fedora im Arbeitsspeicher liegt.
+WORK="$(mktemp -d "${TMPDIR:-/var/tmp}/claude-desktop-rpm.XXXXXX")"
+trap 'rm -rf "$WORK"' EXIT
+mkdir "$WORK/payload"
 cd "$WORK"
 ar x "$DEB"
 tar xf data.tar.* -C payload
