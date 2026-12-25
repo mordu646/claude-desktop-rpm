@@ -1,5 +1,7 @@
+%global app_id io.github.mordu646.ClaudeManager
+
 Name:           claude-manager
-Version:        1.1
+Version:        1.2
 Release:        1%{?dist}
 Summary:        GTK4 application to install and update Claude Desktop on Fedora
 License:        MIT
@@ -7,10 +9,14 @@ URL:            https://github.com/mordu646/claude-desktop-rpm
 Source0:        https://github.com/mordu646/claude-desktop-rpm/archive/refs/tags/v%{version}.tar.gz
 BuildArch:      noarch
 
+BuildRequires:  desktop-file-utils
+BuildRequires:  libappstream-glib
+
 Requires:       python3
 Requires:       python3-gobject
 Requires:       gtk4
 Requires:       libadwaita
+Requires:       hicolor-icon-theme
 Requires:       curl
 Requires:       rpm-build
 Requires:       rpmdevtools
@@ -41,25 +47,30 @@ cat > %{buildroot}%{_bindir}/claude-manager <<'WRAPPER'
 exec /usr/share/claude-manager/claude-manager.sh "$@"
 WRAPPER
 chmod 0755 %{buildroot}%{_bindir}/claude-manager
-install -d %{buildroot}%{_datadir}/applications
-cat > %{buildroot}%{_datadir}/applications/claude-manager.desktop <<'DESKTOP'
-[Desktop Entry]
-Type=Application
-Name=Claude Manager
-Comment=Claude Desktop für Fedora installieren, aktualisieren und entfernen
-Exec=claude-manager
-Icon=claude-desktop
-Terminal=false
-Categories=System;Utility;
-Keywords=claude;anthropic;update;rpm;
-DESKTOP
+install -Dpm 0644 packaging/%{app_id}.desktop \
+    %{buildroot}%{_datadir}/applications/%{app_id}.desktop
+install -Dpm 0644 packaging/%{app_id}.metainfo.xml \
+    %{buildroot}%{_metainfodir}/%{app_id}.metainfo.xml
+install -Dpm 0644 packaging/claude-manager.svg \
+    %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/%{app_id}.svg
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/%{app_id}.desktop
+appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{app_id}.metainfo.xml
 
 %files
 %{_bindir}/claude-manager
 %{_datadir}/claude-manager/
-%{_datadir}/applications/claude-manager.desktop
+%{_datadir}/applications/%{app_id}.desktop
+%{_metainfodir}/%{app_id}.metainfo.xml
+%{_datadir}/icons/hicolor/scalable/apps/%{app_id}.svg
 %license %{_datadir}/claude-manager/LICENSE
 
 %changelog
+* Fri Dec 25 2026 mordu <https://wiki.mordulab.bid> - 1.2-1
+- Add AppStream metainfo and a dedicated application icon.
+- Rename the desktop file to match the application ID.
+- Validate desktop file and metainfo in %%check.
+
 * Sat Dec 19 2026 mordu <https://wiki.mordulab.bid> - 1.1-1
 - Package Claude Manager for Fedora as a noarch RPM.

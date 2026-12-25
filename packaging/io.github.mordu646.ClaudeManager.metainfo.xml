@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.mordu646.ClaudeManager</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <name>Claude Manager</name>
+  <summary>Install and update Claude Desktop on Fedora</summary>
+  <summary xml:lang="de">Claude Desktop unter Fedora installieren und aktualisieren</summary>
+  <developer id="io.github.mordu646">
+    <name>mordu</name>
+  </developer>
+
+  <description>
+    <p>Claude Manager installs, updates and removes Claude Desktop on Fedora. It downloads the official Debian package directly from Anthropic, builds an RPM on your computer and installs it with DNF.</p>
+    <p xml:lang="de">Claude Manager installiert, aktualisiert und entfernt Claude Desktop unter Fedora. Das offizielle Debian-Paket wird direkt von Anthropic geladen, auf deinem Rechner in ein RPM umgebaut und mit DNF installiert.</p>
+    <p>This is an unofficial community project, not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic. Claude Desktop is proprietary software and is not included in this package.</p>
+    <p xml:lang="de">Dies ist ein inoffizielles Community-Projekt, nicht von Anthropic. Claude ist eine Marke von Anthropic. Claude Desktop ist proprietäre Software und nicht in diesem Paket enthalten.</p>
+  </description>
+
+  <launchable type="desktop-id">io.github.mordu646.ClaudeManager.desktop</launchable>
+  <provides>
+    <binary>claude-manager</binary>
+  </provides>
+
+  <url type="homepage">https://github.com/mordu646/claude-desktop-rpm</url>
+  <url type="bugtracker">https://github.com/mordu646/claude-desktop-rpm/issues</url>
+  <url type="help">https://wiki.mordulab.bid</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Status and actions at a glance</caption>
+      <caption xml:lang="de">Status und Aktionen auf einen Blick</caption>
+      <image>https://raw.githubusercontent.com/mordu646/claude-desktop-rpm/main/docs/screenshot.png</image>
+    </screenshot>
+  </screenshots>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="1.2" date="2026-12-25">
+      <description>
+        <p>New app icon and a proper entry in GNOME Software and KDE Discover.</p>
+        <p xml:lang="de">Neues App-Icon und ein richtiger Eintrag in GNOME Software und KDE Discover.</p>
+      </description>
+    </release>
+    <release version="1.1" date="2026-12-19"/>
+    <release version="1.0" date="2026-12-19"/>
+  </releases>
+</component>

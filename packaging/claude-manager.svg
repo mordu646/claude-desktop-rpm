@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Schwarzer Hintergrund, abgerundet -->
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#1c1c1c"/>
+  <!-- Weißes Symbol: Pfeil nach unten in eine offene Paketkiste -->
+  <g fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 30v36M49 52l15 15 15-15"/>
+    <path d="M44 66H32v28a4 4 0 0 0 4 4h56a4 4 0 0 0 4-4V66H84"/>
+    <path d="M52 83h24"/>
+  </g>
+</svg>

@@ -8,7 +8,8 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gio, Gtk
 
 HERE = os.path.dirname(os.path.realpath(__file__))
-VERSION = "1.1"
+VERSION = "1.2"
+APP_ID = "io.github.mordu646.ClaudeManager"
 WIKI = "https://wiki.mordulab.bid"
 REPO = "https://github.com/mordu646/claude-desktop-rpm"
 
@@ -144,7 +145,7 @@ class Window(Adw.ApplicationWindow):
 
 class App(Adw.Application):
     def __init__(self):
-        super().__init__(application_id="bid.mordulab.ClaudeManager")
+        super().__init__(application_id=APP_ID)
         for name, cb in {
             "refresh": lambda *_: self.win.refresh(),
             "wiki": lambda *_: Gio.AppInfo.launch_default_for_uri(WIKI, None),
@@ -164,7 +165,7 @@ class App(Adw.Application):
     def about(self, *_):
         Adw.AboutDialog(
             application_name="Claude Manager",
-            application_icon="claude-desktop",
+            application_icon=APP_ID,
             version=VERSION,
             developer_name="mordu",
             website=WIKI,

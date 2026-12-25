@@ -6,6 +6,8 @@ SRC="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
 DEST="$HOME/.local/share/claude-desktop-rpm"
 BIN="$HOME/.local/bin"
 APPS="$HOME/.local/share/applications"
+ICONS="$HOME/.local/share/icons/hicolor/scalable/apps"
+APP_ID="io.github.mordu646.ClaudeManager"
 FILES=(build-rpm.sh claude-desktop.spec update.sh uninstall.sh claude-manager.sh claude-manager.py LICENSE)
 DEPS=(rpm-build curl binutils python3-gobject gtk4 libadwaita)
 
@@ -25,7 +27,8 @@ echo
 
 if [[ "${1:-}" == "--uninstall" ]]; then
     step "Entferne Claude Manager (Claude Desktop bleibt installiert)"
-    rm -rf "$DEST" "$BIN/claude-manager" "$APPS/claude-manager.desktop"
+    rm -rf "$DEST" "$BIN/claude-manager" "$APPS/claude-manager.desktop" \
+        "$APPS/$APP_ID.desktop" "$ICONS/$APP_ID.svg"
     update-desktop-database "$APPS" 2>/dev/null || true
     ok "Entfernt."; exit 0
 fi
@@ -55,17 +58,9 @@ ln -sf "$DEST/claude-manager.sh" "$BIN/claude-manager"
 ok "${#FILES[@]} Dateien kopiert, Befehl: claude-manager"
 
 step "Menüeintrag anlegen"
-cat > "$APPS/claude-manager.desktop" <<DESK
-[Desktop Entry]
-Type=Application
-Name=Claude Manager
-Comment=Claude Desktop für Fedora installieren, aktualisieren, entfernen
-Exec=$DEST/claude-manager.sh
-Icon=claude-desktop
-Terminal=false
-Categories=System;Utility;
-Keywords=claude;anthropic;update;rpm;
-DESK
+rm -f "$APPS/claude-manager.desktop"   # Name bis v1.1
+sed "s|^Exec=.*|Exec=$DEST/claude-manager.sh|" "$SRC/packaging/$APP_ID.desktop" > "$APPS/$APP_ID.desktop"
+install -Dm644 "$SRC/packaging/claude-manager.svg" "$ICONS/$APP_ID.svg"
 update-desktop-database "$APPS" 2>/dev/null || true
 ok "Claude Manager erscheint im App-Menü"
 
