@@ -8,7 +8,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gio, Gtk
 
 HERE = os.path.dirname(os.path.realpath(__file__))
-VERSION = "1.2"
+VERSION = "1.2.1"
 APP_ID = "io.github.mordu646.ClaudeManager"
 WIKI = "https://wiki.mordulab.bid"
 REPO = "https://github.com/mordu646/claude-desktop-rpm"

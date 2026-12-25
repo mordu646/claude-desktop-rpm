@@ -38,6 +38,12 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.2.1" date="2026-12-25">
+      <description>
+        <p>Fixes installing, updating and reinstalling Claude Desktop when Claude Manager was installed from COPR.</p>
+        <p xml:lang="de">Behebt Fehler beim Installieren, Aktualisieren und Neuinstallieren von Claude Desktop, wenn der Claude Manager aus COPR stammt.</p>
+      </description>
+    </release>
     <release version="1.2" date="2026-12-25">
       <description>
         <p>New app icon and a proper entry in GNOME Software and KDE Discover.</p>
