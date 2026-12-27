@@ -1,0 +1,58 @@
+name: Bug report / Fehler melden
+description: Something in Claude Manager does not work / Etwas in Claude Manager funktioniert nicht
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! English or German, both are fine. Please report security problems [privately](https://github.com/mordu646/claude-desktop-rpm/security/policy) instead.
+
+        Danke fürs Melden! Gerne auf Deutsch oder Englisch. Sicherheitslücken bitte [vertraulich](https://github.com/mordu646/claude-desktop-rpm/security/policy) melden.
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened? / Was ist passiert?"
+      description: "And what did you expect? / Und was hattest du erwartet?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "How can I reproduce it? / Wie kann ich es nachstellen?"
+      placeholder: "1. … 2. …"
+  - type: input
+    id: version
+    attributes:
+      label: "Version"
+      description: "Terminal: rpm -q claude-manager, or menu → Über / oder Menü → Über"
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: "Claude Desktop version / Claude-Desktop-Version"
+      description: "Shown in Claude Manager. / Steht im Claude Manager."
+  - type: input
+    id: system
+    attributes:
+      label: "System"
+      description: "Fedora: cat /etc/fedora-release · Debian/Ubuntu: lsb_release -ds"
+      placeholder: "Fedora Linux 45 (Workstation Edition)"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: "How did you install it? / Wie installiert?"
+      options:
+        - "COPR"
+        - "From the repo / Aus dem Repo"
+        - ".deb"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: "Terminal output / Terminal-Ausgabe"
+      description: "Remove private data first. / Bitte vorher private Daten entfernen."
+      render: text
