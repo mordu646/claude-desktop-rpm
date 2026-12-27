@@ -8,7 +8,9 @@
 
 🇩🇪 [Deutsche Version](README.de.md) · 📖 [Wiki](https://wiki.mordulab.bid) · 📦 [COPR](https://copr.fedorainfracloud.org/coprs/mordu/claude-manager/)
 
-[![Buy Me a Coffee](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/buy-me-a-coffee.svg)](https://buymeacoffee.com/mordu)
+[![Written in: Python + Shell](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/badges/python-shell-en.svg)](https://github.com/mordu646/claude-desktop-rpm)
+[![License: MIT](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/badges/mit-en.svg)](LICENSE)
+[![Buy Me a Coffee: mordu](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/badges/buy-me-a-coffee.svg)](https://buymeacoffee.com/mordu)
 
 > **Unofficial community project**, not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.
 > This repo and the COPR package contain only the manager, not Claude Desktop itself.
