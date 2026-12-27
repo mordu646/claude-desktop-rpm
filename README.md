@@ -8,6 +8,8 @@
 
 🇩🇪 [Deutsche Version](README.de.md) · 📖 [Wiki](https://wiki.mordulab.bid) · 📦 [COPR](https://copr.fedorainfracloud.org/coprs/mordu/claude-manager/)
 
+[![Buy Me a Coffee](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/buy-me-a-coffee.svg)](https://buymeacoffee.com/mordu)
+
 > **Unofficial community project**, not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.
 > This repo and the COPR package contain only the manager, not Claude Desktop itself.
 

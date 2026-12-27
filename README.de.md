@@ -8,6 +8,8 @@ Der **Claude Manager** installiert, aktualisiert und entfernt **Claude Desktop**
 
 🇬🇧 [English version](README.md) · 📖 [Wiki](https://wiki.mordulab.bid) · 📦 [COPR](https://copr.fedorainfracloud.org/coprs/mordu/claude-manager/)
 
+[![Buy Me a Coffee](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/buy-me-a-coffee.svg)](https://buymeacoffee.com/mordu)
+
 > **Inoffizielles Community-Projekt**, nicht von Anthropic. Claude ist eine Marke von Anthropic.
 > Repo und COPR-Paket enthalten nur den Manager, nicht Claude Desktop selbst.
 
